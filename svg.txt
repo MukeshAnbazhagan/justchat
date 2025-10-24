@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Chat Analyzer - Production Architecture</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 0;
+        }
+        .diagram-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        h1, h2 {
+            color: #128C7E;
+            text-align: center;
+        }
+        .diagram-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #25D366;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏗️ WhatsApp Chat Analyzer - Production Architecture</h1>
+
+    <!-- Diagram 1: High-Level System Architecture -->
+    <div class="diagram-container">
+        <div class="diagram-title">1. High-Level System Architecture</div>
+        <svg viewBox="0 0 1200 1400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#25D366;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#128C7E;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#E3F2FD;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#BBDEFB;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#F1F8E9;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#DCEDC8;stop-opacity:1" />
+                </linearGradient>
+                <filter id="shadow">
+                    <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+                </filter>
+            </defs>
+
+            <!-- Background -->
+            <rect width="1200" height="1400" fill="#fafafa"/>
+
+            <!-- Layer 1: User Interface -->
+            <rect x="50" y="30" width="1100" height="180" rx="10" fill="url(#grad1)" filter="url(#shadow)"/>
+            <text x="600" y="60" text-anchor="middle" font-size="24" font-weight="bold" fill="white">
+                USER INTERFACE LAYER
+            </text>
+            
+            <!-- Streamlit Components -->
+            <rect x="100" y="85" width="220" height="100" rx="8" fill="white" stroke="#128C7E" stroke-width="2"/>
+            <text x="210" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#128C7E">💬 Chat Interface</text>
+            <text x="210" y="130" text-anchor="middle" font-size="11" fill="#666">Q&amp;A UI</text>
+            <text x="210" y="145" text-anchor="middle" font-size="11" fill="#666">Suggestions</text>
+            <text x="210" y="160" text-anchor="middle" font-size="11" fill="#666">History</text>
+
+            <rect x="350" y="85" width="220" height="100" rx="8" fill="white" stroke="#128C7E" stroke-width="2"/>
+            <text x="460" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#128C7E">📊 Analytics</text>
+            <text x="460" y="130" text-anchor="middle" font-size="11" fill="#666">Metrics</text>
+            <text x="460" y="145" text-anchor="middle" font-size="11" fill="#666">Patterns</text>
+            <text x="460" y="160" text-anchor="middle" font-size="11" fill="#666">Reports</text>
+
+            <rect x="600" y="85" width="220" height="100" rx="8" fill="white" stroke="#128C7E" stroke-width="2"/>
+            <text x="710" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#128C7E">📈 Visualizations</text>
+            <text x="710" y="130" text-anchor="middle" font-size="11" fill="#666">Time Series</text>
+            <text x="710" y="145" text-anchor="middle" font-size="11" fill="#666">Charts</text>
+            <text x="710" y="160" text-anchor="middle" font-size="11" fill="#666">Graphs</text>
+
+            <rect x="850" y="85" width="220" height="100" rx="8" fill="white" stroke="#128C7E" stroke-width="2"/>
+            <text x="960" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#128C7E">📋 Data View</text>
+            <text x="960" y="130" text-anchor="middle" font-size="11" fill="#666">Raw Data</text>
+            <text x="960" y="145" text-anchor="middle" font-size="11" fill="#666">Export</text>
+            <text x="960" y="160" text-anchor="middle" font-size="11" fill="#666">Filter</text>
+
+            <!-- Arrow down -->
+            <path d="M 600 200 L 600 240" stroke="#333" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+            <!-- Layer 2: Application Layer -->
+            <rect x="50" y="250" width="1100" height="200" rx="10" fill="#2196F3" filter="url(#shadow)"/>
+            <text x="600" y="280" text-anchor="middle" font-size="24" font-weight="bold" fill="white">
+                APPLICATION LAYER
+            </text>
+
+            <!-- Session Management -->
+            <rect x="100" y="305" width="1000" height="60" rx="8" fill="white" stroke="#1976D2" stroke-width="2"/>
+            <text x="600" y="325" text-anchor="middle" font-size="14" font-weight="bold" fill="#1976D2">Session State Management</text>
+            <text x="250" y="345" text-anchor="middle" font-size="11" fill="#666">User Sessions</text>
+            <text x="450" y="345" text-anchor="middle" font-size="11" fill="#666">Chat History</text>
+            <text x="750" y="345" text-anchor="middle" font-size="11" fill="#666">Analytics Cache</text>
+            <text x="950" y="345" text-anchor="middle" font-size="11" fill="#666">Data Cache</text>
+
+            <!-- Config, Error, Logging -->
+            <rect x="100" y="380" width="280" height="50" rx="8" fill="white" stroke="#1976D2" stroke-width="2"/>
+            <text x="240" y="410" text-anchor="middle" font-size="12" font-weight="bold" fill="#1976D2">⚙️ Configuration Manager</text>
+
+            <rect x="410" y="380" width="280" height="50" rx="8" fill="white" stroke="#1976D2" stroke-width="2"/>
+            <text x="550" y="410" text-anchor="middle" font-size="12" font-weight="bold" fill="#1976D2">🛡️ Error Handling</text>
+
+            <rect x="720" y="380" width="380" height="50" rx="8" fill="white" stroke="#1976D2" stroke-width="2"/>
+            <text x="910" y="410" text-anchor="middle" font-size="12" font-weight="bold" fill="#1976D2">📊 Logging &amp; Monitoring</text>
+
+            <!-- Arrow down -->
+            <path d="M 600 460 L 600 500" stroke="#333" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+            <!-- Layer 3: Core Processing -->
+            <rect x="50" y="510" width="1100" height="260" rx="10" fill="#FF9800" filter="url(#shadow)"/>
+            <text x="600" y="540" text-anchor="middle" font-size="24" font-weight="bold" fill="white">
+                CORE PROCESSING LAYER
+            </text>
+
+            <!-- WhatsApp Processor -->
+            <rect x="100" y="565" width="1000" height="180" rx="8" fill="white" stroke="#F57C00" stroke-width="2"/>
+            <text x="600" y="590" text-anchor="middle" font-size="16" font-weight="bold" fill="#F57C00">WhatsApp Processor</text>
+
+            <rect x="150" y="610" width="240" height="110" rx="6" fill="#FFF3E0" stroke="#F57C00" stroke-width="1"/>
+            <text x="270" y="635" text-anchor="middle" font-size="13" font-weight="bold" fill="#F57C00">📥 Data Ingestion</text>
+            <text x="270" y="655" text-anchor="middle" font-size="10" fill="#666">CSV Loading</text>
+            <text x="270" y="670" text-anchor="middle" font-size="10" fill="#666">Encoding Detection</text>
+            <text x="270" y="685" text-anchor="middle" font-size="10" fill="#666">Validation</text>
+            <text x="270" y="700" text-anchor="middle" font-size="10" fill="#666">Date Parsing</text>
+
+            <rect x="420" y="610" width="240" height="110" rx="6" fill="#FFF3E0" stroke="#F57C00" stroke-width="1"/>
+            <text x="540" y="635" text-anchor="middle" font-size="13" font-weight="bold" fill="#F57C00">🧵 Threading</text>
+            <text x="540" y="655" text-anchor="middle" font-size="10" fill="#666">Conversation Grouping</text>
+            <text x="540" y="670" text-anchor="middle" font-size="10" fill="#666">Time Gap Analysis</text>
+            <text x="540" y="685" text-anchor="middle" font-size="10" fill="#666">Context Preservation</text>
+            <text x="540" y="700" text-anchor="middle" font-size="10" fill="#666">Smart Chunking</text>
+
+            <rect x="690" y="610" width="240" height="110" rx="6" fill="#FFF3E0" stroke="#F57C00" stroke-width="1"/>
+            <text x="810" y="635" text-anchor="middle" font-size="13" font-weight="bold" fill="#F57C00">🏷️ Enrichment</text>
+            <text x="810" y="655" text-anchor="middle" font-size="10" fill="#666">URL Extraction</text>
+            <text x="810" y="670" text-anchor="middle" font-size="10" fill="#666">Emoji Detection</text>
+            <text x="810" y="685" text-anchor="middle" font-size="10" fill="#666">Mention Parsing</text>
+            <text x="810" y="700" text-anchor="middle" font-size="10" fill="#666">Analytics Generation</text>
+
+            <!-- Arrow down -->
+            <path d="M 600 780 L 600 820" stroke="#333" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+            <!-- Layer 4: RAG & AI -->
+            <rect x="50" y="830" width="1100" height="280" rx="10" fill="#9C27B0" filter="url(#shadow)"/>
+            <text x="600" y="860" text-anchor="middle" font-size="24" font-weight="bold" fill="white">
+                RAG &amp; AI LAYER
+            </text>
+
+            <!-- LangGraph -->
+            <rect x="100" y="885" width="450" height="200" rx="8" fill="white" stroke="#7B1FA2" stroke-width="2"/>
+            <text x="325" y="910" text-anchor="middle" font-size="15" font-weight="bold" fill="#7B1FA2">🔄 LangGraph Workflow</text>
+            
+            <ellipse cx="200" cy="960" rx="60" ry="35" fill="#E1BEE7" stroke="#7B1FA2" stroke-width="2"/>
+            <text x="200" y="965" text-anchor="middle" font-size="11" font-weight="bold" fill="#7B1FA2">Query</text>
+            <text x="200" y="978" text-anchor="middle" font-size="9" fill="#666">Processing</text>
+
+            <path d="M 260 960 L 300 960" stroke="#7B1FA2" stroke-width="2" marker-end="url(#arrowhead2)"/>
+
+            <ellipse cx="350" cy="960" rx="60" ry="35" fill="#E1BEE7" stroke="#7B1FA2" stroke-width="2"/>
+            <text x="350" y="965" text-anchor="middle" font-size="11" font-weight="bold" fill="#7B1FA2">Retrieve</text>
+            <text x="350" y="978" text-anchor="middle" font-size="9" fill="#666">Context</text>
+
+            <path d="M 410 960 L 450 960" stroke="#7B1FA2" stroke-width="2" marker-end="url(#arrowhead2)"/>
+
+            <ellipse cx="500" cy="960" rx="60" ry="35" fill="#E1BEE7" stroke="#7B1FA2" stroke-width="2"/>
+            <text x="500" y="965" text-anchor="middle" font-size="11" font-weight="bold" fill="#7B1FA2">Generate</text>
+            <text x="500" y="978" text-anchor="middle" font-size="9" fill="#666">Answer</text>
+
+            <rect x="120" y="1015" width="400" height="50" rx="6" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="1"/>
+            <text x="320" y="1040" text-anchor="middle" font-size="11" fill="#7B1FA2">State: Query → Results → Context → Answer</text>
+
+            <!-- OpenAI -->
+            <rect x="580" y="885" width="520" height="200" rx="8" fill="white" stroke="#7B1FA2" stroke-width="2"/>
+            <text x="840" y="910" text-anchor="middle" font-size="15" font-weight="bold" fill="#7B1FA2">🤖 OpenAI Services</text>
+
+            <rect x="610" y="930" width="220" height="70" rx="6" fill="#E8F5E9" stroke="#4CAF50" stroke-width="2"/>
+            <text x="720" y="955" text-anchor="middle" font-size="12" font-weight="bold" fill="#4CAF50">Embeddings API</text>
+            <text x="720" y="972" text-anchor="middle" font-size="10" fill="#666">text-embedding-3-large</text>
+            <text x="720" y="987" text-anchor="middle" font-size="10" fill="#666">3072 dimensions</text>
+
+            <rect x="860" y="930" width="220" height="70" rx="6" fill="#E3F2FD" stroke="#2196F3" stroke-width="2"/>
+            <text x="970" y="955" text-anchor="middle" font-size="12" font-weight="bold" fill="#2196F3">Chat Completion</text>
+            <text x="970" y="972" text-anchor="middle" font-size="10" fill="#666">gpt-4o</text>
+            <text x="970" y="987" text-anchor="middle" font-size="10" fill="#666">128K context</text>
+
+            <rect x="610" y="1015" width="470" height="50" rx="6" fill="#FFF3E0" stroke="#FF9800" stroke-width="1"/>
+            <text x="845" y="1040" text-anchor="middle" font-size="11" fill="#FF9800">Rate Limiting • Retry Logic • Error Handling</text>
+
+            <!-- Arrow down -->
+            <path d="M 600 1120 L 600 1160" stroke="#333" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+            <!-- Layer 5: Data Storage -->
+            <rect x="50" y="1170" width="1100" height="180" rx="10" fill="#4CAF50" filter="url(#shadow)"/>
+            <text x="600" y="1200" text-anchor="middle" font-size="24" font-weight="bold" fill="white">
+                DATA STORAGE LAYER
+            </text>
+
+            <rect x="100" y="1225" width="320" height="100" rx="8" fill="white" stroke="#388E3C" stroke-width="2"/>
+            <text x="260" y="1250" text-anchor="middle" font-size="14" font-weight="bold" fill="#388E3C">🗄️ ChromaDB</text>
+            <text x="260" y="1270" text-anchor="middle" font-size="11" fill="#666">Vector Database</text>
+            <text x="260" y="1285" text-anchor="middle" font-size="11" fill="#666">Persistent Storage</text>
+            <text x="260" y="1300" text-anchor="middle" font-size="11" fill="#666">Semantic Search</text>
+
+            <rect x="450" y="1225" width="320" height="100" rx="8" fill="white" stroke="#388E3C" stroke-width="2"/>
+            <text x="610" y="1250" text-anchor="middle" font-size="14" font-weight="bold" fill="#388E3C">💾 Session State</text>
+            <text x="610" y="1270" text-anchor="middle" font-size="11" fill="#666">In-Memory Cache</text>
+            <text x="610" y="1285" text-anchor="middle" font-size="11" fill="#666">User Data</text>
+            <text x="610" y="1300" text-anchor="middle" font-size="11" fill="#666">Temporary Storage</text>
+
+            <rect x="800" y="1225" width="300" height="100" rx="8" fill="white" stroke="#388E3C" stroke-width="2"/>
+            <text x="950" y="1250" text-anchor="middle" font-size="14" font-weight="bold" fill="#388E3C">📁 File System</text>
+            <text x="950" y="1270" text-anchor="middle" font-size="11" fill="#666">Local Storage</text>
+            <text x="950" y="1285" text-anchor="middle" font-size="11" fill="#666">Cache Directory</text>
+            <text x="950" y="1300" text-anchor="middle" font-size="11" fill="#666">Logs</text>
+
+            <!-- Arrow markers -->
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#333" />
+                </marker>
+                <marker id="arrowhead2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#7B1FA2" />
+                </marker>
+            </defs>
+        </svg>
+    </div>
+
+    <!-- Diagram 2: Data Flow -->
+    <div class="diagram-container">
+        <div class="diagram-title">2. Data Flow Architecture</div>
+        <svg viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="flowGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#25D366;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#128C7E;stop-opacity:1" />
+                </linearGradient>
+                <filter id="shadow2">
+                    <feDropShadow dx="2" dy="2" stdDeviation="2" flood-opacity="0.3"/>
+                </filter>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#666" />
+                </marker>
+            </defs>
+
+            <!-- Background -->
+            <rect width="1400" height="900" fill="#fafafa"/>
+            
+            <!-- Title -->
+            <text x="700" y="40" text-anchor="middle" font-size="28" font-weight="bold" fill="#128C7E">
+                WhatsApp Chat Data Flow
+            </text>
+
+            <!-- Stage 1: Input -->
+            <rect x="50" y="80" width="250" height="120" rx="10" fill="url(#flowGrad1)" filter="url(#shadow2)"/>
+            <text x="175" y="115" text-anchor="middle" font-size="18" font-weight="bold" fill="white">📤 INPUT</text>
+            <text x="175" y="140" text-anchor="middle" font-size="13" fill="white">WhatsApp CSV Upload</text>
+            <text x="175" y="160" text-anchor="middle" font-size="11" fill="white">• Date_Time</text>
+            <text x="175" y="175" text-anchor="middle" font-size="11" fill="white">• Contact_Name</text>
+            <text x="175" y="190" text-anchor="middle" font-size="11" fill="white">• Message_Content</text>
+
+            <!-- Arrow 1 -->
+            <path d="M 300 140 L 380 140" stroke="#666" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="340" y="130" text-anchor="middle" font-size="11" fill="#666">Raw CSV</text>
+
+            <!-- Stage 2: Validation -->
+            <rect x="390" y="80" width="250" height="120" rx="10" fill="#2196F3" filter="url(#shadow2)"/>
+            <text x="515" y="115" text-anchor="middle" font-size="18" font-weight="bold" fill="white">✅ VALIDATION</text>
+            <text x="515" y="140" text-anchor="middle" font-size="12" fill="white">Data Quality Checks</text>
+            <text x="515" y="160" text-anchor="middle" font-size="11" fill="white">• Encoding detection</text>
+            <text x="515" y="175" text-anchor="middle" font-size="11" fill="white">• Column validation</text>
+            <text x="515" y="190" text-anchor="middle" font-size="11" fill="white">• Date parsing</text>
+
+            <!-- Arrow 2 -->
+            <path d="M 640 140 L 720 140" stroke="#666" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="680" y="130" text-anchor="middle" font-size="11" fill="#666">Validated</text>
+
+            <!-- Stage 3: Processing -->
+            <rect x="730" y="80" width="250" height="120" rx="10" fill="#FF9800" filter="url(#shadow2)"/>
+            <text x="855" y="115" text-anchor="middle" font-size="18" font-weight="bold" fill="white">⚙️ PROCESSING</text>
+            <text x="855" y="140" text-anchor="middle" font-size="12" fill="white">Data Transformation</text>
+            <text x="855" y="160" text-anchor="middle" font-size="11" fill="white">• Conversation threading</text>
+            <text x="855" y="175" text-anchor="middle" font-size="11" fill="white">• Metadata extraction</text>
+            <text x="855" y="190" text-anchor="middle" font-size="11" fill="white">• Chunking strategy</text>
+
+            <!-- Arrow 3 -->
+            <path d="M 980 140 L 1060 140" stroke="#666" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="1020" y="130" text-anchor="middle" font-size="11" fill="#666">Structured</text>
+
+            <!-- Stage 4: Documents -->
+            <rect x="1070" y="80" width="250" height="120" rx="10" fill="#9C27B0" filter="url(#shadow2)"/>
+            <text x="1195" y="115" text-anchor="middle" font-size="18" font-weight="bold" fill="white">📄 DOCUMENTS</text>
+            <text x="1195" y="140" text-anchor="middle" font-size="12" fill="white">Prepared for RAG</text>
+            <text x="1195" y="160" text-anchor="middle" font-size="11" fill="white">• Text content</text>
+            <text x="1195" y="175" text-anchor="middle" font-size="11" fill="white">• Rich metadata</text>
+            <text x="1195" y="190" text-anchor="middle" font-size="11" fill="white">• Context preserved</text>
+
+            <!-- Vertical arrow down -->
+            <path d="M 700 230 L 700 290" stroke="#666" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="750" y="265" text-anchor="middle" font-size="12" fill="#666">Batch Processing</text>
+
+            <!-- Stage 5: Embedding -->
+            <rect x="300" y="300" width="800" height="140" rx="10" fill="#4CAF50" filter="url(#shadow2)"/>
+            <text x="700" y="335" text-anchor="middle" font-size="20" font-weight="bold" fill="white">🧠 EMBEDDING GENERATION</text>
+            
+            <rect x="330" y="355" width="340" height="65" rx="8" fill="white" stroke="#388E3C" stroke-width="2"/>
+            <text x="500" y="378" text-anchor="middle" font-size="13" font-weight="bold" fill="#388E3C">OpenAI Embeddings API</text>
+            <text x="500" y="395" text-anchor="middle" font-size="11" fill="#666">Model: text-embedding-3-large</text>
+            <text x="500" y="410" text-anchor="middle" font-size="11" fill="#666">Dimensions: 3072</text>
+
+            <rect x="700" y="355" width="370" height="65" rx="8" fill="white" stroke="#388E3C" stroke-width="2"/>
+            <text x="885" y="378" text-anchor="middle" font-size="13" font-weight="bold" fill="#388E3C">Optimization Features</text>
+            <text x="885" y="395" text-anchor="middle" font-size="11" fill="#666">• Batch processing (50 docs)</text>
+            <text x="885" y="410" text-anchor="middle" font-size="11" fill="#666">• Retry logic • Rate limiting</text>
+
+            <!-- Arrow down -->
+            <path d="M 700 470 L 700 530" stroke="#666" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="750" y="505" text-anchor="middle" font-size="12" fill="#666">Vector Embeddings</text>
+
+            <!-- Stage 6: Storage -->
+            <rect x="300" y="540" width="800" height="140" rx="10" fill="#00BCD4" filter="url(#shadow2)"/>
+            <text x="700" y="575" text-anchor="middle" font-size="20" font-weight="bold" fill="white">🗄️ VECTOR STORAGE</text>
+            
+            <rect x="330" y="595" width="340" height="65" rx="8" fill="white" stroke="#0097A7" stroke-width="2"/>
+            <text x="500" y="618" text-anchor="middle" font-size="13" font-weight="bold" fill="#0097A7">ChromaDB</text>
+            <text x="500" y="635" text-anchor="middle" font-size="11" fill="#666">Persistent vector database</text>
+            <text x="500" y="650" text-anchor="middle" font-size="11" fill="#666">Cosine similarity search</text>
+
+            <rect x="700" y="595" width="370" height="65" rx="8" fill="white" stroke="#0097A7" stroke-width="2"/>
+            <text x="885" y="618" text-anchor="middle" font-size="13" font-weight="bold" fill="#0097A7">Metadata Indexing</text>
+            <text x="885" y="635" text-anchor="middle" font-size="11" fill="#666">• Contact filtering</text>
+            <text x="885" y="650" text-anchor="middle" font-size="11" fill="#666">• Time range queries</text>
+
+            <!-- Arrow down -->
+            <path d="M 700 710 L 700 770" stroke="#666" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="750" y="745" text-anchor="middle" font-size="12" fill="#666">Ready for Queries</text>
+
+            <!-- Stage 7: Query Interface -->
+            <rect x="400" y="780" width="600" height="80" rx="10" fill="#E91E63" filter="url(#shadow2)"/>
+            <text x="700" y="810" text-anchor="middle" font-size="18" font-weight="bold" fill="white">💬 USER QUERY INTERFACE</text>
+            <text x="700" y="835" text-anchor="middle" font-size="13" fill="white">Natural language questions → AI-powered answers</text>
+            <text x="700" y="850" text-anchor="middle" font-size="11" fill="white">Semantic search • Context retrieval • Answer generation</text>
+
+            <!-- Side note: Analytics -->
+            <rect x="50" y="320" width="200" height="340" rx="10" fill="#FFF9C4" stroke="#FBC02D" stroke-width="2" filter="url(#shadow2)"/>
+            <text x="150" y="350" text-anchor="middle" font-size="14" font-weight="bold" fill="#F57C00">📊 ANALYTICS</text>
+            <text x="150" y="370" text-anchor="middle" font-size="11" fill="#666">Parallel Processing</text>
+            <line x1="70" y1="380" x2="230" y2="380" stroke="#FBC02D" stroke-width="1"/>
+            
+            <text x="150" y="405" text-anchor="middle" font-size="11" font-weight="bold" fill="#F57C00">Temporal Patterns</text>
+            <text x="150" y="420" text-anchor="middle" font-size="9" fill="#666">• Hourly distribution</text>
+            <text x="150" y="433" text-anchor="middle" font-size="9" fill="#666">• Daily patterns</text>
+            <text x="150" y="446" text-anchor="middle" font-size="9" fill="#666">• Peak times</text>
+
+            <text x="150" y="471" text-anchor="middle" font-size="11" font-weight="bold" fill="#F57C00">Contact Patterns</text>
+            <text x="150" y="486" text-anchor="middle" font-size="9" fill="#666">• Top contacts</text>
+            <text x="150" y="499" text-anchor="middle" font-size="9" fill="#666">• Response ratios</text>
+            <text x="150" y="512" text-anchor="middle" font-size="9" fill="#666">• Engagement metrics</text>
+
+            <text x="150" y="537" text-anchor="middle" font-size="11" font-weight="bold" fill="#F57C00">Message Patterns</text>
+            <text x="150" y="552" text-anchor="middle" font-size="9" fill="#666">• Type distribution</text>
+            <text x="150" y="565" text-anchor="middle" font-size="9" fill="#666">• Length stats</text>
+            <text x="150" y="578" text-anchor="middle" font-size="9" fill="#666">• Media analysis</text>
+
+            <text x="150" y="603" text-anchor="middle" font-size="11" font-weight="bold" fill="#F57C00">AI Reports</text>
+            <text x="150" y="618" text-anchor="middle" font-size="9" fill="#666">• Summaries</text>
+            <text x="150" y="631" text-anchor="middle" font-size="9" fill="#666">• Insights</text>
+            <text x="150" y="644" text-anchor="middle" font-size="9" fill="#666">• Recommendations</text>
+
+            <path d="M 250 450 L 300 380" stroke="#FBC02D" stroke-width="2" stroke-dasharray="5,5"/>
+        </svg>
+    </div>
+
+    <!-- Diagram 3: RAG Workflow -->
+    <div class="diagram-container">
+        <div class="diagram-title">3. RAG (Retrieval-Augmented Generation) Workflow</div>
+        <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="ragGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#9C27B0;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#7B1FA2;stop-opacity:1" />
+                </linearGradient>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+                <marker id="arrowRag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#7B1FA2" />
+                </marker>
+            </defs>
+
+            <!-- Background -->
+            <rect width="1200" height="800" fill="#fafafa"/>
+            
+            <!-- Title -->
+            <text x="600" y="40" text-anchor="middle" font-size="28" font-weight="bold" fill="#7B1FA2">
+                LangGraph RAG Workflow
+            </text>
+
+            <!-- User Query -->
+            <ellipse cx="150" cy="150" rx="100" ry="60" fill="#E1BEE7" stroke="#7B1FA2" stroke-width="3" filter="url(#glow)"/>
+            <text x="150" y="140" text-anchor="middle" font-size="16" font-weight="bold" fill="#7B1FA2">👤 User Query</text>
+            <text x="150" y="160" text-anchor="middle" font-size="12" fill="#666">"Who are my top</text>
+            <text x="150" y="175" text-anchor="middle" font-size="12" fill="#666">active contacts?"</text>
+
+            <!-- Arrow to Query Processing -->
+            <path d="M 250 150 L 350 150" stroke="#7B1FA2" stroke-width="4" marker-end="url(#arrowRag)"/>
+            <text x="300" y="140" text-anchor="middle" font-size="11" fill="#7B1FA2" font-weight="bold">Input</text>
+
+            <!-- Query Processing Node -->
+            <rect x="360" y="100" width="180" height="100" rx="10" fill="url(#ragGrad)" stroke="#6A1B9A" stroke-width="3" filter="url(#glow)"/>
+            <text x="450" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="white">🔍 Query</text>
+            <text x="450" y="150" text-anchor="middle" font-size="15" font-weight="bold" fill="white">Processing</text>
+            <text x="450" y="175" text-anchor="middle" font-size="10" fill="white">• Parse intent</text>
+            <text x="450" y="190" text-anchor="middle" font-size="10" fill="white">• Extract entities</text>
+
+            <!-- Arrow to Embedding -->
+            <path d="M 540 150 L 640 150" stroke="#7B1FA2" stroke-width="4" marker-end="url(#arrowRag)"/>
+            <text x="590" y="140" text-anchor="middle" font-size="11" fill="#7B1FA2" font-weight="bold">Embed</text>
+
+            <!-- Query Embedding -->
+            <rect x="650" y="100" width="180" height="100" rx="10" fill="#4CAF50" stroke="#388E3C" stroke-width="3" filter="url(#glow)"/>
+            <text x="740" y="125" text-anchor="middle" font-size="14" font-weight="bold" fill="white">🧠 Generate</text>
+            <text x="740" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Query Embedding</text>
+            <text x="740" y="170" text-anchor="middle" font-size="10" fill="white">OpenAI Embeddings</text>
+            <text x="740" y="185" text-anchor="middle" font-size="10" fill="white">3072-dim vector</text>
+
+            <!-- Arrow down to Vector Search -->
+            <path d="M 740 200 L 740 280" stroke="#7B1FA2" stroke-width="4" marker-end="url(#arrowRag)"/>
+            <text x="790" y="245" text-anchor="middle" font-size="11" fill="#7B1FA2" font-weight="bold">Search Vector DB</text>
+
+            <!-- Vector Search -->
+            <rect x="650" y="290" width="180" height="100" rx="10" fill="#00BCD4" stroke="#0097A7" stroke-width="3" filter="url(#glow)"/>
+            <text x="740" y="315" text-anchor="middle" font-size="14" font-weight="bold" fill="white">🔎 Semantic</text>
+            <text x="740" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Search</text>
+            <text x="740" y="360" text-anchor="middle" font-size="10" fill="white">ChromaDB Query</text>
+            <text x="740" y="375" text-anchor="middle" font-size="10" fill="white">Top-K similar docs</text>
+
+            <!-- Database -->
+            <rect x="950" y="260" width="200" height="160" rx="10" fill="#FFF9C4" stroke="#FBC02D" stroke-width="3"/>
+            <text x="1050" y="290" text-anchor="middle" font-size="14" font-weight="bold" fill="#F57C00">🗄️ ChromaDB</text>
+            <text x="1050" y="315" text-anchor="middle" font-size="11" fill="#666">Vector Store</text>
+            <line x1="970" y1="325" x2="1130" y2="325" stroke="#FBC02D" stroke-width="1"/>
+            <text x="1050" y="345" text-anchor="middle" font-size="10" fill="#666">15,000+ conversations</text>
+            <text x="1050" y="360" text-anchor="middle" font-size="10" fill="#666">Embedded with metadata</text>
+            <text x="1050" y="375" text-anchor="middle" font-size="10" fill="#666">Indexed by:</text>
+            <text x="1050" y="390" text-anchor="middle" font-size="9" fill="#666">• Contact • Time • Type</text>
+            <text x="1050" y="405" text-anchor="middle" font-size="9" fill="#666">• Content semantic</text>
+
+            <!-- Bidirectional arrow -->
+            <path d="M 830 340 L 950 340" stroke="#0097A7" stroke-width="3" marker-end="url(#arrowRag)"/>
+            <path d="M 950 345 L 830 345" stroke="#0097A7" stroke-width="3" marker-end="url(#arrowRag)"/>
+
+            <!-- Arrow down to Context -->
+            <path d="M 740 390 L 740 470" stroke="#7B1FA2" stroke-width="4" marker-end="url(#arrowRag)"/>
+            <text x="790" y="435" text-anchor="middle" font-size="11" fill="#7B1FA2" font-weight="bold">Retrieved Docs</text>
+
+            <!-- Context Assembly -->
+            <rect x="650" y="480" width="180" height="100" rx="10" fill="#FF9800" stroke="#F57C00" stroke-width="3" filter="url(#glow)"/>
+            <text x="740" y="505" text-anchor="middle" font-size="14" font-weight="bold" fill="white">📋 Context</text>
+            <text x="740" y="525" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Assembly</text>
+            <text x="740" y="550" text-anchor="middle" font-size="10" fill="white">Rank by relevance</text>
+            <text x="740" y="565" text-anchor="middle" font-size="10" fill="white">Format for LLM</text>
+
+            <!-- Arrow to LLM -->
+            <path d="M 650 530 L 550 530" stroke="#7B1FA2" stroke-width="4" marker-end="url(#arrowRag)"/>
+            <text x="600" y="520" text-anchor="middle" font-size="11" fill="#7B1FA2" font-weight="bold">Context</text>
+
+            <!-- LLM Generation -->
+            <rect x="360" y="480" width="180" height="100" rx="10" fill="#2196F3" stroke="#1976D2" stroke-width="3" filter="url(#glow)"/>
+            <text x="450" y="505" text-anchor="middle" font-size="14" font-weight="bold" fill="white">🤖 GPT-4o</text>
+            <text x="450" y="525" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Generation</text>
+            <text x="450" y="550" text-anchor="middle" font-size="10" fill="white">Query + Context</text>
+            <text x="450" y="565" text-anchor="middle" font-size="10" fill="white">→ Answer</text>
+
+            <!-- Arrow to Answer -->
+            <path d="M 360 530 L 260 530" stroke="#7B1FA2" stroke-width="4" marker-end="url(#arrowRag)"/>
+            <text x="310" y="520" text-anchor="middle" font-size="11" fill="#7B1FA2" font-weight="bold">Response</text>
+
+            <!-- Final Answer -->
+            <ellipse cx="150" cy="530" rx="100" ry="60" fill="#C8E6C9" stroke="#4CAF50" stroke-width="3" filter="url(#glow)"/>
+            <text x="150" y="515" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D32">✅ AI Answer</text>
+            <text x="150" y="535" text-anchor="middle" font-size="11" fill="#666">"Your top 3 contacts</text>
+            <text x="150" y="550" text-anchor="middle" font-size="11" fill="#666">are John (523 msgs),</text>
+            <text x="150" y="565" text-anchor="middle" font-size="11" fill="#666">Sarah (412), Mike (387)"</text>
+
+            <!-- State Flow Box -->
+            <rect x="50" y="650" width="1100" height="120" rx="10" fill="#E8EAF6" stroke="#5C6BC0" stroke-width="2"/>
+            <text x="600" y="680" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F51B5">LangGraph State Flow</text>
+            
+            <rect x="100" y="700" width="180" height="50" rx="6" fill="white" stroke="#5C6BC0" stroke-width="1"/>
+            <text x="190" y="725" text-anchor="middle" font-size="12" fill="#3F51B5">State: Query</text>
+            <text x="190" y="740" text-anchor="middle" font-size="10" fill="#666">query text</text>
+
+            <text x="300" y="725" text-anchor="middle" font-size="20" fill="#5C6BC0">→</text>
+
+            <rect x="320" y="700" width="180" height="50" rx="6" fill="white" stroke="#5C6BC0" stroke-width="1"/>
+            <text x="410" y="725" text-anchor="middle" font-size="12" fill="#3F51B5">State: Retrieved</text>
+            <text x="410" y="740" text-anchor="middle" font-size="10" fill="#666">search_results[]</text>
+
+            <text x="520" y="725" text-anchor="middle" font-size="20" fill="#5C6BC0">→</text>
+
+            <rect x="540" y="700" width="180" height="50" rx="6" fill="white" stroke="#5C6BC0" stroke-width="1"/>
+            <text x="630" y="725" text-anchor="middle" font-size="12" fill="#3F51B5">State: Context</text>
+            <text x="630" y="740" text-anchor="middle" font-size="10" fill="#666">formatted_context</text>
+
+            <text x="740" y="725" text-anchor="middle" font-size="20" fill="#5C6BC0">→</text>
+
+            <rect x="760" y="700" width="180" height="50" rx="6" fill="white" stroke="#5C6BC0" stroke-width="1"/>
+            <text x="850" y="725" text-anchor="middle" font-size="12" fill="#3F51B5">State: Answer</text>
+            <text x="850" y="740" text-anchor="middle" font-size="10" fill="#666">final_answer</text>
+
+            <text x="960" y="725" text-anchor="middle" font-size="20" fill="#5C6BC0">→</text>
+
+            <rect x="980" y="700" width="140" height="50" rx="6" fill="white" stroke="#4CAF50" stroke-width="2"/>
+            <text x="1050" y="725" text-anchor="middle" font-size="12" font-weight="bold" fill="#4CAF50">✓ Complete</text>
+            <text x="1050" y="740" text-anchor="middle" font-size="10" fill="#666">return to user</text>
+        </svg>
+    </div>
+
+</body>
+</html>
